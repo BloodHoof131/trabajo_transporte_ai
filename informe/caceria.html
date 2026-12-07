@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><script>MathJax={tex:{inlineMath:[["\\(","\\)"]]}}</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>body{max-width:1100px;margin:40px auto;padding:20px;font:16px/1.65 system-ui;color:#172536}h1,h2{color:#15476a}table{border-collapse:collapse;font-size:12px;display:block;overflow:auto}td,th{padding:5px 9px;border:1px solid #ddd}img{max-width:100%}figure{margin:24px 0}figcaption{font-size:14px;color:#52606d}</style><title>Cacería de errores</title><h1>Cacería de errores</h1><p>Registro preliminar de seis incidentes observados. No se reconstruyen prompts literales: deben copiarse del historial original. Predominan errores de código; falta evidencia de tres categorías distintas. La anomalía de fechas y la duplicación de destinos son hallazgos de datos, no necesariamente alucinaciones de IA.</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Módulo</th>
+      <th>Respuesta o código relevante</th>
+      <th>Evidencia</th>
+      <th>Corrección</th>
+      <th>Lección</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Logística</td>
+      <td>Ridge con solver inicial</td>
+      <td>Advertencias de matriz mal condicionada</td>
+      <td>Cambio a solver SVD; búsqueda posterior sin advertencias</td>
+      <td>Verificar estabilidad numérica.</td>
+    </tr>
+    <tr>
+      <td>Seguridad</td>
+      <td>pd.factorize(raices)</td>
+      <td>TypeError al recibir lista</td>
+      <td>Convertir a np.asarray</td>
+      <td>Probar versiones de Pandas.</td>
+    </tr>
+    <tr>
+      <td>Seguridad</td>
+      <td>Regla perceptual con OR</td>
+      <td>Grupo gigante de 3676 imágenes</td>
+      <td>Exigir coincidencia conjunta salvo hashes exactos</td>
+      <td>Medir componentes antes de particionar.</td>
+    </tr>
+    <tr>
+      <td>Recomendación</td>
+      <td>concat(...).drop_duplicates()</td>
+      <td>Índices repetidos; int(Series) falla</td>
+      <td>reset_index(drop=True)</td>
+      <td>Comprobar unicidad de índices.</td>
+    </tr>
+    <tr>
+      <td>Recomendación</td>
+      <td>to_numpy() seguido de asignación</td>
+      <td>ValueError: assignment destination is read-only</td>
+      <td>to_numpy(copy=True)</td>
+      <td>Verificar mutabilidad.</td>
+    </tr>
+    <tr>
+      <td>Aplicación</td>
+      <td>Expresión condicional st.error y retornos Matplotlib</td>
+      <td>DeltaGenerator y coordenadas visibles</td>
+      <td>Desactivar runner.magicEnabled</td>
+      <td>Probar interfaz con datos reales.</td>
+    </tr>
+  </tbody>
+</table></html>
