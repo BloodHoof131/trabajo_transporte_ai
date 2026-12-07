@@ -43,3 +43,19 @@ modulo_3_recomendacion/datos/procesados/interacciones.csv
 
 # Exclusiones de publicacion
 
+
+# Datos y modelos experimentales locales
+modulo_1_logistica/datos/
+modulo_2_seguridad_vial/datos/
+modulo_3_recomendacion/datos/
+modulo_1_logistica/modelos/
+modulo_2_seguridad_vial/modelos/
+modulo_3_recomendacion/modelos/
+**/resultados/entrenamiento/*_pred.npz
+**/resultados/evaluacion/*_pred.npz
+modulo_2_seguridad_vial/resultados/inspeccion/
+modulo_2_seguridad_vial/resultados/particiones/
+modulo_2_seguridad_vial/resultados/evaluacion/ejemplos_gradcam.csv
+modulo_3_recomendacion/resultados/evaluacion/
+modulo_3_recomendacion/resultados/figuras/
+modulo_3_recomendacion/resultados/perfiles.json
