@@ -64,20 +64,69 @@ elif page=='Seguridad vial':
         else: st.image(im,caption='Entrada'); st.caption('Grad-CAM disponible para MobileNet, no para esta regresión logística.')
     st.dataframe(csv(V/'resultados/evaluacion/umbrales.csv').query('seleccionado == True'),hide_index=True)
 else:
-    st.header('Destinos turísticos'); u=csv(T/'datos/procesados/usuarios.csv'); i=csv(T/'datos/procesados/destinos.csv'); e=csv(T/'datos/procesados/interacciones.csv'); train=e[e.particion=='entrenamiento']; pop=np.bincount(train.i,minlength=len(i)); s=scores(); assert s.shape==(len(u),len(i))
-    existing=st.radio('Perfil',['Existente','Nuevo'])=='Existente'; k=st.slider('Número de destinos',1,20,5); types=sorted(i.Type.dropna().unique()); history=[]
-    if existing:
-        uid=st.selectbox('Usuario',u.UserID.tolist()); idx=int(np.flatnonzero(u.UserID.to_numpy()==uid)[0]); history=train.loc[train.u==idx,'i'].astype(int).tolist(); st.write('Preferencias registradas:',u.iloc[idx].Preferences); st.write('Historial de entrenamiento:',i.iloc[history].Name.tolist()); score=s[idx].copy(); prefs=st.multiselect('Preferencias adicionales (filtro opcional)',types)
+    archivos_privados=[
+        T/'datos/procesados/usuarios.csv',
+        T/'datos/procesados/destinos.csv',
+        T/'datos/procesados/interacciones.csv',
+        T/'modelos/scores_neuronal.npy',
+        T/'resultados/evaluacion/campana.csv',
+    ]
+    if not all(archivo.is_file() for archivo in archivos_privados):
+        st.header('Recomendación turística · demostración pública')
+        st.info('Esta versión pública muestra resultados agregados reales de los experimentos y una demostración sintética de la lógica de recomendación. No utiliza el modelo neuronal para recomendar a personas reales. La versión local conserva el modelo entrenado y los datos originales.')
+        comp=csv(T/'resultados/comparacion.csv')
+        opciones={'Popularidad':'popularidad','Factorización':'factorizacion','Red neuronal':'neuronal'}
+        a,b=st.columns(2)
+        elegido=a.selectbox('Modelo evaluado',list(opciones))
+        k=b.select_slider('Número de recomendaciones (K)',options=[1,5,10,20],value=10)
+        grupo='todos'
+        subset=comp[(comp.modelo==opciones[elegido])&(comp.K==k)&(comp.grupo==grupo)]
+        if not subset.empty:
+            met=subset.iloc[0]
+            aa,bb,cc,dd=st.columns(4)
+            aa.metric(f'Precision@{k}',f'{met.precision:.5f}')
+            bb.metric(f'Recall@{k}',f'{met.recall:.5f}')
+            cc.metric(f'NDCG@{k}',f'{met.ndcg:.5f}')
+            dd.metric('Cobertura del catálogo',f'{met.cobertura:.1%}')
+            st.caption(f'Evaluación histórica offline, {int(met.usuarios)} usuarios de prueba. Concentración del 10 % superior de destinos: {met.concentracion_top10:.1%}. Métricas por identificador de destino, no por nombre único.')
+        st.subheader('Comparación experimental real')
+        tabla=comp[(comp.K==k)&(comp.grupo=='todos')][['modelo','precision','recall','ndcg','cobertura','concentracion_top10']].copy()
+        st.dataframe(tabla,hide_index=True,use_container_width=True)
+        st.bar_chart(tabla.set_index('modelo')[['ndcg']])
+        st.caption('Los valores de precisión y NDCG son bajos: el conjunto es extremadamente disperso (1.998 pares usuario-destino sobre 999 × 1.000 posibilidades).')
+        st.subheader('Ejemplo interactivo con catálogo sintético')
+        st.warning('Los destinos y perfiles de esta sección son inventados exclusivamente para ilustrar el algoritmo de contenido. No son datos de Kaggle, recomendaciones neuronales ni resultados del conjunto de prueba.')
+        catalogo=pd.DataFrame([
+            {'destino':'Ejemplo 01','tipo':'Playa','popularidad_sintetica':8},
+            {'destino':'Ejemplo 02','tipo':'Montaña','popularidad_sintetica':5},
+            {'destino':'Ejemplo 03','tipo':'Historia','popularidad_sintetica':6},
+            {'destino':'Ejemplo 04','tipo':'Naturaleza','popularidad_sintetica':7},
+            {'destino':'Ejemplo 05','tipo':'Playa','popularidad_sintetica':3},
+            {'destino':'Ejemplo 06','tipo':'Historia','popularidad_sintetica':9},
+            {'destino':'Ejemplo 07','tipo':'Montaña','popularidad_sintetica':4},
+            {'destino':'Ejemplo 08','tipo':'Naturaleza','popularidad_sintetica':2},
+        ])
+        preferencia=st.selectbox('Preferencia del perfil ficticio',sorted(catalogo.tipo.unique()))
+        n=st.slider('Cantidad de ejemplos sintéticos',1,5,3)
+        catalogo['puntuacion_ilustrativa']=2*(catalogo.tipo==preferencia).astype(float)+catalogo.popularidad_sintetica/10
+        top=catalogo.sort_values('puntuacion_ilustrativa',ascending=False,kind='stable').head(n)
+        st.dataframe(top[['destino','tipo','puntuacion_ilustrativa']],hide_index=True,use_container_width=True)
+        st.caption('Fórmula ilustrativa: 2 × coincidencia de tipo + popularidad ficticia/10. Los resultados no se pueden interpretar como estimaciones de comportamiento turístico.')
     else:
-        prefs=st.multiselect('Preferencias',types); score=2*i.Type.isin(prefs).to_numpy(dtype=float)+pop/(max(pop.max(),1)+1); st.caption('Perfil nuevo: estrategia de contenido y popularidad, no inferencia de embedding nuevo.')
-    key=lambda row:(str(row.Name).strip().casefold(),str(row.State).strip().casefold())
-    seen={key(i.iloc[j]) for j in history}; rows=[]
-    for j in np.argsort(-score,kind='stable'):
-        row=i.iloc[j]; name=key(row)
-        if name in seen or (prefs and row.Type not in prefs): continue
-        seen.add(name); rows.append(row[['Name','State','Type','BestTimeToVisit']].to_dict())
-        if len(rows)>=k: break
-    st.dataframe(pd.DataFrame(rows),hide_index=True); st.caption(f'{len(rows)} destinos únicos por nombre y estado. El catálogo puede contener menos lugares distintos que K; las métricas originales se calcularon por ID.'); st.subheader('Campaña ilustrativa'); st.dataframe(csv(T/'resultados/evaluacion/campana.csv'),hide_index=True)
+        st.header('Destinos turísticos'); u=csv(T/'datos/procesados/usuarios.csv'); i=csv(T/'datos/procesados/destinos.csv'); e=csv(T/'datos/procesados/interacciones.csv'); train=e[e.particion=='entrenamiento']; pop=np.bincount(train.i,minlength=len(i)); s=scores(); assert s.shape==(len(u),len(i))
+        existing=st.radio('Perfil',['Existente','Nuevo'])=='Existente'; k=st.slider('Número de destinos',1,20,5); types=sorted(i.Type.dropna().unique()); history=[]
+        if existing:
+            uid=st.selectbox('Usuario',u.UserID.tolist()); idx=int(np.flatnonzero(u.UserID.to_numpy()==uid)[0]); history=train.loc[train.u==idx,'i'].astype(int).tolist(); st.write('Preferencias registradas:',u.iloc[idx].Preferences); st.write('Historial de entrenamiento:',i.iloc[history].Name.tolist()); score=s[idx].copy(); prefs=st.multiselect('Preferencias adicionales (filtro opcional)',types)
+        else:
+            prefs=st.multiselect('Preferencias',types); score=2*i.Type.isin(prefs).to_numpy(dtype=float)+pop/(max(pop.max(),1)+1); st.caption('Perfil nuevo: estrategia de contenido y popularidad, no inferencia de embedding nuevo.')
+        key=lambda row:(str(row.Name).strip().casefold(),str(row.State).strip().casefold())
+        seen={key(i.iloc[j]) for j in history}; rows=[]
+        for j in np.argsort(-score,kind='stable'):
+            row=i.iloc[j]; name=key(row)
+            if name in seen or (prefs and row.Type not in prefs): continue
+            seen.add(name); rows.append(row[['Name','State','Type','BestTimeToVisit']].to_dict())
+            if len(rows)>=k: break
+        st.dataframe(pd.DataFrame(rows),hide_index=True); st.caption(f'{len(rows)} destinos únicos por nombre y estado. El catálogo puede contener menos lugares distintos que K; las métricas originales se calcularon por ID.'); st.subheader('Campaña ilustrativa'); st.dataframe(csv(T/'resultados/evaluacion/campana.csv'),hide_index=True)
 st.sidebar.markdown("### Documentación")
 
 st.sidebar.markdown(
