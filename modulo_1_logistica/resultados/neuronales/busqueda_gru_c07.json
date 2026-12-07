@@ -1,0 +1,41 @@
+{
+    "configuracion": {
+        "id": "C07",
+        "arquitectura": "GRU",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "dropout": 0.1,
+            "unidades_ocultas": 64,
+            "capas": 1
+        }
+    },
+    "resultado": {
+        "nombre": "busqueda_gru_c07",
+        "arquitectura": "GRU",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros_entrenables": 68668,
+        "mejor_epoca": 14,
+        "epocas_ejecutadas": 19,
+        "tiempo_s": 98.74917090000054,
+        "loss_val": -6.7480409795587715,
+        "MAE": 392.22412109375,
+        "RMSE": 577.2341918945312,
+        "MASE": 1.0431859493255615,
+        "Pinball": 111.20951080322266,
+        "Cobertura": 0.9542087542087542,
+        "configuracion": "C07",
+        "unidades": 64,
+        "learning_rate": 0.0003,
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "capas": 1,
+        "batch_size": 128
+    }
+}

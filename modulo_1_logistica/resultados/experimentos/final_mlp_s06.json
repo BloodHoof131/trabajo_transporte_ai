@@ -1,0 +1,40 @@
+{
+    "identificador": {
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "dropout": 0.0,
+            "unidades_ocultas": 32,
+            "capas": 1
+        },
+        "semilla": 6
+    },
+    "resultado": {
+        "nombre": "final_mlp_s06",
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "semilla": 6,
+        "parametros_entrenables": 25372,
+        "mejor_epoca": 19,
+        "epocas_ejecutadas": 20,
+        "tiempo_s": 12.784379400000034,
+        "loss_val": -6.758152292232321,
+        "MAE": 361.915283203125,
+        "RMSE": 545.3037719726562,
+        "MASE": 0.9464424252510071,
+        "Pinball": 103.52497100830078,
+        "Cobertura": 0.9571548821548822,
+        "test_MAE": 387.548095703125,
+        "test_RMSE": 563.6823120117188,
+        "test_MASE": 0.9727609753608704,
+        "test_Pinball": 86.83236694335938,
+        "test_Cobertura": 0.9296996662958843,
+        "tiempo_inferencia_s": 0.040619000003061956,
+        "ventanas_prueba": 899
+    }
+}

@@ -1,0 +1,13 @@
+ventana,periodo,muestras
+14,entrenamiento,6264
+14,validacion,648
+14,prueba,899
+14,prueba_adicional,73
+28,entrenamiento,6166
+28,validacion,564
+28,prueba,899
+28,prueba_adicional,45
+56,entrenamiento,5970
+56,validacion,396
+56,prueba,899
+56,prueba_adicional,15

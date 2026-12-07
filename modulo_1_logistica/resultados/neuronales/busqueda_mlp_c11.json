@@ -1,0 +1,41 @@
+{
+    "configuracion": {
+        "id": "C11",
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.001,
+            "dropout": 0.1,
+            "unidades_ocultas": 32,
+            "capas": 1
+        }
+    },
+    "resultado": {
+        "nombre": "busqueda_mlp_c11",
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros_entrenables": 25372,
+        "mejor_epoca": 9,
+        "epocas_ejecutadas": 14,
+        "tiempo_s": 9.669433400000344,
+        "loss_val": -6.744309709529684,
+        "MAE": 407.8684387207031,
+        "RMSE": 591.6119384765625,
+        "MASE": 1.0884889364242554,
+        "Pinball": 113.89752960205078,
+        "Cobertura": 0.956060606060606,
+        "configuracion": "C11",
+        "unidades": 32,
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "weight_decay": 0.001,
+        "capas": 1,
+        "batch_size": 128
+    }
+}

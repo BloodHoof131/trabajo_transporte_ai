@@ -1,0 +1,25 @@
+{
+  "signature": {
+    "arch": "cnn",
+    "cfg": {
+      "width": 12,
+      "drop": 0.1,
+      "lr": 0.001,
+      "wd": 0.0001,
+      "augment": false
+    },
+    "seed": 42,
+    "epochs": 6,
+    "partition": "85036a4aae15636c2981647489d2b9a15f080b71dc4e853a945f103122a2c6aa",
+    "final": false
+  },
+  "result": {
+    "name": "busqueda_cnn_0",
+    "arch": "cnn",
+    "seed": 42,
+    "val_f1": 0.36890434610896294,
+    "seconds": 61.784403200003,
+    "epochs": 5,
+    "parameters": 13697
+  }
+}

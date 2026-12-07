@@ -1,0 +1,40 @@
+{
+    "identificador": {
+        "arquitectura": "GRU",
+        "ventana": 28,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "dropout": 0.1,
+            "unidades_ocultas": 64,
+            "capas": 1
+        },
+        "semilla": 3
+    },
+    "resultado": {
+        "nombre": "final_gru_s03",
+        "arquitectura": "GRU",
+        "ventana": 28,
+        "semilla": 3,
+        "parametros_entrenables": 68668,
+        "mejor_epoca": 5,
+        "epocas_ejecutadas": 10,
+        "tiempo_s": 31.052684499998577,
+        "loss_val": -6.691236269594443,
+        "MAE": 432.3647155761719,
+        "RMSE": 613.0092163085938,
+        "MASE": 1.1461433172225952,
+        "Pinball": 116.75453186035156,
+        "Cobertura": 0.9598484848484848,
+        "test_MAE": 444.4710388183594,
+        "test_RMSE": 653.0652465820312,
+        "test_MASE": 1.0808296203613281,
+        "test_Pinball": 103.1195068359375,
+        "test_Cobertura": 0.9515016685205784,
+        "tiempo_inferencia_s": 0.1307626000016171,
+        "ventanas_prueba": 899
+    }
+}

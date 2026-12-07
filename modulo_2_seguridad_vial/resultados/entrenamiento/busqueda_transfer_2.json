@@ -1,0 +1,25 @@
+{
+  "signature": {
+    "arch": "transfer",
+    "cfg": {
+      "width": 12,
+      "drop": 0.0,
+      "lr": 0.0003,
+      "wd": 0.0001,
+      "augment": false
+    },
+    "seed": 42,
+    "epochs": 6,
+    "partition": "85036a4aae15636c2981647489d2b9a15f080b71dc4e853a945f103122a2c6aa",
+    "final": false
+  },
+  "result": {
+    "name": "busqueda_transfer_2",
+    "arch": "transfer",
+    "seed": 42,
+    "val_f1": 0.5420576879206067,
+    "seconds": 14.472404100000858,
+    "epochs": 6,
+    "parameters": 59333
+  }
+}

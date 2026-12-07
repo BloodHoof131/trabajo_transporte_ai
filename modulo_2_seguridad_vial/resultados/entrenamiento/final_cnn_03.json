@@ -1,0 +1,42 @@
+{
+  "signature": {
+    "arch": "cnn",
+    "cfg": {
+      "width": 12,
+      "drop": 0.0,
+      "lr": 0.0003,
+      "wd": 0.0001,
+      "augment": false
+    },
+    "seed": 3,
+    "epochs": 6,
+    "partition": "85036a4aae15636c2981647489d2b9a15f080b71dc4e853a945f103122a2c6aa",
+    "final": true
+  },
+  "result": {
+    "name": "final_cnn_03",
+    "arch": "cnn",
+    "seed": 3,
+    "val_f1": 0.2701226687947787,
+    "seconds": 73.21986900000047,
+    "epochs": 6,
+    "parameters": 13697,
+    "accuracy": 0.3163841807909605,
+    "macro_f1": 0.32576834003183,
+    "precision_other_activities": 0.22010869565217392,
+    "precision_safe_driving": 0.3023255813953488,
+    "precision_talking_phone": 0.41353383458646614,
+    "precision_texting_phone": 0.3116883116883117,
+    "precision_turning": 0.5478260869565217,
+    "recall_other_activities": 0.44751381215469616,
+    "recall_safe_driving": 0.23722627737226276,
+    "recall_talking_phone": 0.22633744855967078,
+    "recall_texting_phone": 0.3870967741935484,
+    "recall_turning": 0.3539325842696629,
+    "f1_other_activities": 0.29508196721311475,
+    "f1_safe_driving": 0.2658486707566462,
+    "f1_talking_phone": 0.2925531914893617,
+    "f1_texting_phone": 0.34532374100719426,
+    "f1_turning": 0.4300341296928328
+  }
+}

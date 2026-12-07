@@ -1,0 +1,18 @@
+{
+  "capacidad": 40,
+  "ocupacion": 0.8,
+  "horas_operacion": 16,
+  "horas_conductor": 8,
+  "ausentismo": 0.1,
+  "costo_faltante": 30000,
+  "costo_vehiculo_dia": 300000,
+  "ciclo_horas": {
+    "05001-05440": 3,
+    "05001-05615": 3,
+    "13001-08001": 6,
+    "50001-11001": 8,
+    "66001-63001": 4,
+    "73001-11001": 9
+  },
+  "nota": "Supuestos ilustrativos, no capacidades ni jornadas legales verificadas"
+}

@@ -1,0 +1,41 @@
+{
+    "configuracion": {
+        "id": "C10",
+        "arquitectura": "GRU",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "dropout": 0.2,
+            "unidades_ocultas": 32,
+            "capas": 1
+        }
+    },
+    "resultado": {
+        "nombre": "busqueda_gru_c10",
+        "arquitectura": "GRU",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros_entrenables": 27196,
+        "mejor_epoca": 13,
+        "epocas_ejecutadas": 18,
+        "tiempo_s": 66.15637790000073,
+        "loss_val": -6.747408996928822,
+        "MAE": 392.1419677734375,
+        "RMSE": 581.3251953125,
+        "MASE": 1.0414783954620361,
+        "Pinball": 112.29815673828125,
+        "Cobertura": 0.9531986531986532,
+        "configuracion": "C10",
+        "unidades": 32,
+        "learning_rate": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.0001,
+        "capas": 1,
+        "batch_size": 128
+    }
+}

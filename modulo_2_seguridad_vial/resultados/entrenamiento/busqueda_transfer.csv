@@ -1,0 +1,4 @@
+name,arch,seed,val_f1,seconds,epochs,parameters
+busqueda_transfer_0,transfer,42,0.5949426774618235,14.129449799998838,6,59333
+busqueda_transfer_1,transfer,42,0.5906617038972355,14.316585799999302,6,59333
+busqueda_transfer_2,transfer,42,0.5420576879206067,14.472404100000858,6,59333

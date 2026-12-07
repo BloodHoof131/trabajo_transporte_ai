@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.5875706214689266,
+  "macro_f1": 0.601260520988887,
+  "precision_other_activities": 0.3678571428571429,
+  "precision_safe_driving": 0.639269406392694,
+  "precision_talking_phone": 0.5774647887323944,
+  "precision_texting_phone": 0.6600985221674877,
+  "precision_turning": 0.8435374149659864,
+  "recall_other_activities": 0.569060773480663,
+  "recall_safe_driving": 0.5109489051094891,
+  "recall_talking_phone": 0.5061728395061729,
+  "recall_texting_phone": 0.7204301075268817,
+  "recall_turning": 0.6966292134831461,
+  "f1_other_activities": 0.44685466377440347,
+  "f1_safe_driving": 0.5679513184584178,
+  "f1_talking_phone": 0.5394736842105263,
+  "f1_texting_phone": 0.6889460154241646,
+  "f1_turning": 0.7630769230769231
+}

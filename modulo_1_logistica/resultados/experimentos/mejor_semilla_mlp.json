@@ -1,0 +1,23 @@
+{
+    "nombre": "final_mlp_s16",
+    "arquitectura": "MLP",
+    "ventana": 56,
+    "semilla": 16,
+    "parametros_entrenables": 25372,
+    "mejor_epoca": 20,
+    "epocas_ejecutadas": 20,
+    "tiempo_s": 13.380165700000362,
+    "loss_val": -6.7601584328545465,
+    "MAE": 353.5670166015625,
+    "RMSE": 541.3903198242188,
+    "MASE": 0.9218337535858154,
+    "Pinball": 100.91584777832031,
+    "Cobertura": 0.9515993265993266,
+    "test_MAE": 417.9842834472656,
+    "test_RMSE": 575.3947143554688,
+    "test_MASE": 1.0892043113708496,
+    "test_Pinball": 87.17438507080078,
+    "test_Cobertura": 0.8725250278086764,
+    "tiempo_inferencia_s": 0.03881499999988591,
+    "ventanas_prueba": 899
+}

@@ -1,0 +1,41 @@
+{
+    "configuracion": {
+        "id": "C04",
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "dropout": 0.1,
+            "unidades_ocultas": 64,
+            "capas": 1
+        }
+    },
+    "resultado": {
+        "nombre": "busqueda_mlp_c04",
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros_entrenables": 54780,
+        "mejor_epoca": 13,
+        "epocas_ejecutadas": 18,
+        "tiempo_s": 13.73411489999853,
+        "loss_val": -6.755178860943727,
+        "MAE": 363.134521484375,
+        "RMSE": 551.2543334960938,
+        "MASE": 0.9557095766067505,
+        "Pinball": 106.21864318847656,
+        "Cobertura": 0.9526094276094276,
+        "configuracion": "C04",
+        "unidades": 64,
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "capas": 1,
+        "batch_size": 128
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "configuracion": {
+        "id": "C03",
+        "arquitectura": "GRU",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "dropout": 0.1,
+            "unidades_ocultas": 32,
+            "capas": 1
+        }
+    },
+    "resultado": {
+        "nombre": "busqueda_gru_c03",
+        "arquitectura": "GRU",
+        "ventana": 56,
+        "semilla": 42,
+        "parametros_entrenables": 27196,
+        "mejor_epoca": 9,
+        "epocas_ejecutadas": 14,
+        "tiempo_s": 52.8675089999997,
+        "loss_val": -6.75007185791478,
+        "MAE": 383.8586730957031,
+        "RMSE": 570.7334594726562,
+        "MASE": 1.0234272480010986,
+        "Pinball": 109.24151611328125,
+        "Cobertura": 0.9494107744107744,
+        "configuracion": "C03",
+        "unidades": 32,
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "capas": 1,
+        "batch_size": 128
+    }
+}

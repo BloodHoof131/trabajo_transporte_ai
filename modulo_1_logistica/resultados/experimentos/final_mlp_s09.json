@@ -1,0 +1,40 @@
+{
+    "identificador": {
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "parametros": {
+            "epocas_maximas": 20,
+            "paciencia": 5,
+            "batch_size": 128,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "dropout": 0.0,
+            "unidades_ocultas": 32,
+            "capas": 1
+        },
+        "semilla": 9
+    },
+    "resultado": {
+        "nombre": "final_mlp_s09",
+        "arquitectura": "MLP",
+        "ventana": 56,
+        "semilla": 9,
+        "parametros_entrenables": 25372,
+        "mejor_epoca": 19,
+        "epocas_ejecutadas": 20,
+        "tiempo_s": 12.596289700002671,
+        "loss_val": -6.760109333076862,
+        "MAE": 368.1899108886719,
+        "RMSE": 549.8345947265625,
+        "MASE": 0.9716577529907227,
+        "Pinball": 96.44701385498047,
+        "Cobertura": 0.9262626262626262,
+        "test_MAE": 371.4337463378906,
+        "test_RMSE": 563.2747192382812,
+        "test_MASE": 0.9019502401351929,
+        "test_Pinball": 89.94022369384766,
+        "test_Cobertura": 0.9524657026325547,
+        "tiempo_inferencia_s": 0.03839789999983623,
+        "ventanas_prueba": 899
+    }
+}

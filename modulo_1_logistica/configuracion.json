@@ -1,0 +1,37 @@
+
+{
+    "semilla": 42,
+    "semillas_finales": 30,
+    "horizonte": 30,
+    "ventanas": [14, 28, 56],
+    "ventana_inicial": 28,
+    "cuantil": 0.9,
+    "hilos_cpu": 2,
+    "periodos": {
+        "entrenamiento": {
+            "inicio": "2021-01-01",
+            "fin": "2023-12-31"
+        },
+        "validacion": {
+            "inicio": "2025-01-01",
+            "fin": "2025-05-31"
+        },
+        "prueba": {
+            "inicio": "2025-06-01",
+            "fin": "2025-11-30"
+        },
+        "prueba_adicional": {
+            "inicio": "2026-01-01",
+            "fin": "2026-03-31"
+        }
+    },
+    "entrenamiento": {
+        "epocas_maximas": 40,
+        "paciencia": 5,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "dropout": 0.1,
+        "unidades_ocultas": 32
+    }
+}
