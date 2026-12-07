@@ -1,0 +1,45 @@
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datos originales
+**/datos/originales/
+
+# Ejecuciones alternativas
+**/ejecuciones/
+
+# Archivos comprimidos temporales
+*.zip
+*.rar
+*.7z
+
+# Configuracion local
+.vscode/
+.env
+.streamlit/secrets.toml
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+
+# Caches locales y respaldos
+**/cache_local_*.npz
+*.bak
+*.tmp
+
+# Exclusiones de publicacion
+**/modelos/busqueda_*.pt
+**/modelos/final_*.pt
+**/modelos/piloto_*.pt
+**/gradcam_*.png
+modulo_3_recomendacion/datos/procesados/usuarios.csv
+modulo_3_recomendacion/datos/procesados/interacciones.csv
+
+# Exclusiones de publicacion
+
