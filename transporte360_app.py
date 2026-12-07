@@ -70,4 +70,18 @@ else:
         seen.add(name); rows.append(row[['Name','State','Type','BestTimeToVisit']].to_dict())
         if len(rows)>=k: break
     st.dataframe(pd.DataFrame(rows),hide_index=True); st.caption(f'{len(rows)} destinos únicos por nombre y estado. El catálogo puede contener menos lugares distintos que K; las métricas originales se calcularon por ID.'); st.subheader('Campaña ilustrativa'); st.dataframe(csv(T/'resultados/evaluacion/campana.csv'),hide_index=True)
-st.sidebar.caption('Reporte técnico y videos: enlaces pendientes de publicación.')
+st.sidebar.markdown("### Documentación")
+
+st.sidebar.markdown(
+    "[Blog del proyecto](https://bloodhoof131.github.io/trabajo_transporte_ai/)"
+)
+
+st.sidebar.markdown(
+    "[Informe técnico](https://bloodhoof131.github.io/trabajo_transporte_ai/informe/informe_tecnico.html)"
+)
+
+st.sidebar.markdown(
+    "[Repositorio GitHub](https://github.com/BloodHoof131/trabajo_transporte_ai)"
+)
+
+st.sidebar.caption("Videos pendientes de publicación.")

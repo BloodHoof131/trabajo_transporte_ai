@@ -1,0 +1,23 @@
+{
+  "usuarios": 999,
+  "destinos": 1000,
+  "visitas": 999,
+  "resenas": 999,
+  "pares": 1998,
+  "densidad": 0.002,
+  "particiones": {
+    "entrenamiento": 814,
+    "prueba": 731,
+    "validacion": 453
+  },
+  "escala_resenas": [
+    1.0,
+    5.0
+  ],
+  "escala_visitas": [
+    1.0,
+    5.0
+  ],
+  "usuarios_sin_historial": 393,
+  "usuarios_hasta_dos": 947
+}
