@@ -48,7 +48,15 @@ elif page=='Seguridad vial':
         if method=='MobileNet': p=logits.softmax(1).detach().numpy()[0]
         else:
             with torch.no_grad(): p=baseline.predict_proba(trunk.features[-1](feat).mean((2,3)).numpy())[0]
-        cl=int(p.argmax()); risk=float(p[[0,2,3]].sum()); st.subheader(LABELS[cl]); st.metric('Probabilidad asignada a clases de riesgo',f'{risk:.1%}'); st.error('Alerta experimental') if risk>=threshold else st.info('Sin alerta según el umbral')
+        cl=int(p.argmax()); risk=float(p[[0,2,3]].sum()); st.subheader(LABELS[cl])
+        a,b=st.columns(2)
+        a.metric('Confianza de clase principal (sin calibrar)',f'{float(p[cl]):.1%}')
+        b.metric('Suma de probabilidades de clases de riesgo',f'{risk:.1%}')
+        if risk>=threshold: st.error('Alerta experimental según el umbral seleccionado')
+        else: st.info('Sin alerta según el umbral seleccionado')
+        if cl==1 and risk>=threshold:
+            st.warning('La clase individual más probable es conducción segura, pero la suma de tres clases de riesgo supera el umbral. Son dos reglas diferentes; ninguna es una medida calibrada del peligro real.')
+        st.caption('Regla de riesgo: otras actividades + hablar por teléfono + escribir en teléfono. Girar no se incluye en esta alerta. Las probabilidades del modelo no están calibradas para uso operativo.')
         st.bar_chart(pd.DataFrame({'clase':LABELS,'probabilidad':p}).set_index('clase'))
         if method=='MobileNet':
             import matplotlib.pyplot as plt
