@@ -141,4 +141,6 @@ st.sidebar.markdown(
     "[Repositorio GitHub](https://github.com/BloodHoof131/trabajo_transporte_ai)"
 )
 
-st.sidebar.caption("Videos pendientes de publicación.")
+st.sidebar.markdown("### Videos del proyecto")
+st.sidebar.markdown("[Video de presentación individual](https://drive.google.com/file/d/1e0ORsu6gAz8MMBusOFwlR193GNAyGKPA/view?usp=drive_link)")
+st.sidebar.markdown("[Video promocional](https://drive.google.com/file/d/197iktwht7kTjOFHfjgLIWDTelLbLvx1h/view?usp=drive_link)")
