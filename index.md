@@ -9,8 +9,7 @@ Prototipo académico de transporte inteligente.
 
 [Aplicación interactiva pública](https://trabajotransporteai-6wuizplxaafxjdn9dmc5em.streamlit.app/)
 
-## Video de presentación
+## Videos del proyecto
 
-[Ver video narrado del Trabajo 3 en Google Drive](https://drive.google.com/file/d/1e0ORsu6gAz8MMBusOFwlR193GNAyGKPA/view?usp=drive_link)
-
-Pendiente de verificar si el video cubre todos los requisitos de los videos promocional e individual.
+- [Video de presentación individual — Trabajo 3](https://drive.google.com/file/d/1e0ORsu6gAz8MMBusOFwlR193GNAyGKPA/view?usp=drive_link)
+- [Video promocional — Trabajo 3](https://drive.google.com/file/d/197iktwht7kTjOFHfjgLIWDTelLbLvx1h/view?usp=drive_link)
